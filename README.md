@@ -28,7 +28,6 @@ builder.Services.AddScoped(Of IProductoService, ProductoService)()
 
 - El controlador pide un `IProductoService` en su constructor.
 - ASP.NET Core le entrega un `ProductoService`, que a su vez recibe el `AppDbContext`.
-- Nadie usa `New` para crear esas dependencias: las resuelve el contenedor.
 
 ## Requisitos
 
@@ -37,10 +36,10 @@ builder.Services.AddScoped(Of IProductoService, ProductoService)()
 
 ## Ejecutar
 
-1. Abrí `ApiProductos.sln` en Visual Studio (o `dotnet run` en la carpeta).
-2. Si no usás LocalDB, cambiá la cadena `Conexion` en `appsettings.json`, por ejemplo:
+1. Abrir `ApiProductos.sln` en Visual Studio (o `dotnet run` en la carpeta).
+2. Si no se usa LocalDB, cambiar la cadena `Conexion` en `appsettings.json`, por ejemplo:
    `Server=localhost;Database=IpdmProductosDb;User Id=sa;Password=TU_CLAVE;TrustServerCertificate=True`
-3. Presioná F5. Se abre Swagger en `https://localhost:7080/swagger`.
+3. Presionar F5. Se abre Swagger en `https://localhost:7080/swagger`.
 4. La base `IpdmProductosDb` y la tabla `Productos` se crean solas al iniciar
    (`EnsureCreated`), con dos productos de ejemplo.
 
@@ -53,10 +52,3 @@ builder.Services.AddScoped(Of IProductoService, ProductoService)()
 | POST   | /api/productos       | Crear             |
 | PUT    | /api/productos/{id}  | Actualizar        |
 | DELETE | /api/productos/{id}  | Eliminar          |
-
-## Nota sobre migraciones
-
-Se usa `EnsureCreated()` porque las herramientas de migraciones de EF Core
-generan código en C#. Si querés migraciones en VB, existe el paquete
-`EntityFrameworkCore.VisualBasic`; en ese caso reemplazá `EnsureCreated()`
-por `Migrate()`.
