@@ -1,0 +1,32 @@
+@base = https://localhost:7080/api/productos
+
+### Listar todos
+GET {{base}}
+
+### Obtener uno
+GET {{base}}/1
+
+### Crear
+POST {{base}}
+Content-Type: application/json
+
+{
+  "nombre": "Monitor 24\"",
+  "descripcion": "Monitor Full HD",
+  "precio": 950000,
+  "stock": 5
+}
+
+### Actualizar
+PUT {{base}}/1
+Content-Type: application/json
+
+{
+  "nombre": "Teclado mecánico",
+  "descripcion": "Teclado USB mecánico",
+  "precio": 120000,
+  "stock": 8
+}
+
+### Eliminar
+DELETE {{base}}/2
